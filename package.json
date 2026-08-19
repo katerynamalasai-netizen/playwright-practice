@@ -18,6 +18,9 @@
   "homepage": "https://github.com/katerynamalasai-netizen/playwright-practice#readme",
   "devDependencies": {
     "@playwright/test": "^1.62.1",
-    "@types/node": "^26.1.2"
+    "@types/node": "^26.2.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
   }
 }

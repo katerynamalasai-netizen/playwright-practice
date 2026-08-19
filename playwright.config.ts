@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+require('dotenv').config();
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -18,12 +20,12 @@ export default defineConfig({
   /* Shared settings for all the projects below. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://qauto.forstudy.space',
+    baseURL: process.env.BASE_URL,
 
     /* Basic auth credentials for the test site */
     httpCredentials: {
-      username: 'guest',
-      password: 'welcome2qauto',
+      username: process.env.HTTP_CREDENTIALS_USERNAME!,
+      password: process.env.HTTP_CREDENTIALS_PASSWORD!,
     },
 
     /* Collect trace when retrying the failed test. */
@@ -31,7 +33,7 @@ export default defineConfig({
   },
 
   /* Configure projects for major browsers */
-    projects: [
+  projects: [
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
