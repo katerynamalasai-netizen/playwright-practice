@@ -15,6 +15,10 @@ export default class HomePage {
         await this.page.goto('/');
     }
 
+    async openSignInForm() {
+        await this.signInButton.click();
+    }
+
     async openSignUpForm() {
         await this.signInButton.click();
         await this.registrationButton.click();
