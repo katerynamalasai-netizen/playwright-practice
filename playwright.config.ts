@@ -38,9 +38,15 @@ export default defineConfig({
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
 
     {
-      name: 'chromium',
+      name: 'e2e',
+      testIgnore: /api/,
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['setup'],
+    },
+
+    {
+      name: 'api',
+      testMatch: /api/,
     },
   ],
 });
